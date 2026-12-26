@@ -292,7 +292,7 @@ function drawBirthdayEnding(danceElapsed) {
   const alpha = constrain(danceElapsed / 5, 0, 1) * 255;
   textAlign(CENTER, CENTER);
   textSize(constrain(width / 24, 22, 55)); fill(255, 120, 155, alpha);
-  text('HAPPY 24TH BIRTHDAY', width / 2, height * .78, width * .94);
+  text('HAPPY 24TH BIRTHDAY', width / 2, height * .78);
   textSize(constrain(width / 32, 20, 38)); fill(255, 225, 230, alpha);
   text('BUBBAS ♡', width / 2, height * .85);
 }
@@ -340,7 +340,7 @@ function drawEndCredits(seconds) {
 function drawFinalCard() {
   textAlign(CENTER, CENTER); textFont('monospace');
   textSize(constrain(width / 22, 23, 52)); fill(255, 145, 180);
-  text('HAPPY BIRTHDAY, BUBBAS ♡', width / 2, height * .44, width * .92);
+  text('HAPPY BIRTHDAY, BUBBAS ♡', width / 2, height * .44);
   textSize(constrain(width / 65, 13, 21)); fill(255, 225, 235);
   text('With love, Rosemary', width / 2, height * .55);
 }
@@ -421,10 +421,9 @@ function drawOpening() {
   fill(255, 155, 185);
 
   text(
-    "HAPPY BIRTHDAY ♡",
-    cx,
-    cy + height * 0.02,
-    width * 0.9
+  "HAPPY BIRTHDAY ♡",
+  cx,
+  cy + height * 0.02
   );
 
   // Subtitle
@@ -435,10 +434,9 @@ function drawOpening() {
   fill(215, 205, 235);
 
   text(
-    "A little story beneath the spider lilies",
-    cx,
-    cy + height * 0.12,
-    width * 0.85
+  "A little story beneath the spider lilies",
+  cx,
+  cy + height * 0.12
   );
 
   // Animated click invitation
