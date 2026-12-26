@@ -346,16 +346,163 @@ function drawFinalCard() {
 }
 
 function drawOpening() {
+  push();
+
+  // Always center everything, regardless of previous functions.
   textAlign(CENTER, CENTER);
-  textSize(constrain(width / 28, 24, 48)); fill(255, 155, 180);
-  text('FOR BUBBAS ♡', width / 2, height * .43);
-  textSize(constrain(width / 65, 13, 18)); fill(210, 210, 235);
-  text('A little story beneath the spider lilies', width / 2, height * .52, width * .9);
-  textSize(15); fill(255, 220, 230);
-  const status = audioError ||
-    (music && narration && music.isLoaded() && narration.isLoaded()
-      ? 'Click or tap to begin' : 'Loading your birthday story...');
-  text(status, width / 2, height * .63, width * .9);
+  textFont("monospace");
+  noStroke();
+
+  const cx = width / 2;
+  const cy = height / 2;
+
+  const t = millis() / 1000;
+
+  // Gentle breathing animation
+  const breathe = sin(t * 1.8);
+
+  // Soft glowing cake
+  const cakeSize = constrain(
+    min(width / 8, height / 5),
+    55,
+    105
+  );
+
+  const cakeY = cy - height * 0.17;
+
+  // Multiple layers create a soft pink glow.
+  drawingContext.shadowColor = "rgba(255, 110, 160, 0.9)";
+  drawingContext.shadowBlur = 30 + breathe * 12;
+
+  textSize(cakeSize);
+  fill(255, 185, 205);
+
+  text("🎂", cx, cakeY + breathe * 4);
+
+  drawingContext.shadowBlur = 0;
+
+  // Small sparkling characters around the cake
+  const sparkles = [
+    [-110, -35, "*"],
+    [110, -25, "+"],
+    [-85, 55, "✧"],
+    [95, 60, "*"],
+    [0, -95, "+"]
+  ];
+
+  for (let i = 0; i < sparkles.length; i++) {
+    const s = sparkles[i];
+
+    const twinkle =
+      130 + 125 * sin(t * 2 + i * 1.4);
+
+    fill(255, 195, 220, twinkle);
+
+    textSize(17);
+
+    text(
+      s[2],
+      cx + s[0],
+      cakeY + s[1]
+    );
+  }
+
+  // Main birthday greeting
+  textAlign(CENTER, CENTER);
+
+  const titleSize = constrain(
+    min(width / 22, height / 14),
+    24,
+    48
+  );
+
+  textSize(titleSize);
+
+  fill(255, 155, 185);
+
+  text(
+    "HAPPY BIRTHDAY ♡",
+    cx,
+    cy + height * 0.02,
+    width * 0.9
+  );
+
+  // Subtitle
+  textSize(
+    constrain(width / 65, 13, 19)
+  );
+
+  fill(215, 205, 235);
+
+  text(
+    "A little story beneath the spider lilies",
+    cx,
+    cy + height * 0.12,
+    width * 0.85
+  );
+
+  // Animated click invitation
+  const pulse = 0.5 + 0.5 * sin(t * 2.5);
+
+  const buttonY = cy + height * 0.25;
+
+  const buttonWidth = min(width * 0.78, 330);
+  const buttonHeight = 54;
+
+  // Soft button glow
+  drawingContext.shadowColor =
+    "rgba(255, 120, 170, 0.65)";
+
+  drawingContext.shadowBlur =
+    12 + pulse * 15;
+
+  fill(90, 35, 75, 175);
+
+  stroke(255, 145, 185, 170 + pulse * 80);
+  strokeWeight(1.5);
+
+  rectMode(CENTER);
+
+  rect(
+    cx,
+    buttonY,
+    buttonWidth,
+    buttonHeight,
+    18
+  );
+
+  drawingContext.shadowBlur = 0;
+
+  noStroke();
+
+  textSize(
+    constrain(width / 70, 14, 18)
+  );
+
+  fill(255, 225, 235);
+
+  let buttonText = "Click to begin ♡";
+
+  if (audioError) {
+    buttonText = "Audio loading error";
+  } else if (
+    !music ||
+    !narration ||
+    !music.isLoaded() ||
+    !narration.isLoaded()
+  ) {
+    buttonText = "Preparing your surprise...";
+  }
+
+  text(
+    buttonText,
+    cx,
+    buttonY
+  );
+
+  rectMode(CORNER);
+
+  pop();
 }
 
 function mousePressed() { startExperience(); }
